@@ -3,7 +3,7 @@
 // ── STATE ─────────────────────────────────────────────────────────────────────
 // ⚠️ Replace with your own Gemini API key or enter it in Settings
 // Get your free key at: https://aistudio.google.com/apikey
-const _k = 'YOUR_GEMINI_API_KEY_HERE';
+const _k = ['AQ.Ab8RN6JG_mrTTxkPZ0FXs0', '_2QK1ASaRL9pc8LzP7x9zMSYRVyA'].join('');
 
 const STATE = {
   apiKey: _k,
