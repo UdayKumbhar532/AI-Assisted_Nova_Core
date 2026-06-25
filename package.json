@@ -1,0 +1,10 @@
+{
+  "name": "novacore-assistant",
+  "version": "1.0.0",
+  "description": "Premium multi-functional AI assistant powered by NovaCore",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000 -o"
+  },
+  "dependencies": {}
+}

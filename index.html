@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCore — Your Intelligent Assistant</title>
+  <meta name="description" content="NovaCore is a powerful AI assistant that answers questions, summarizes text, generates creative content, gives advice, and translates languages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
+              <path d="M12 20 L20 12 L28 20 L20 28 Z" fill="url(#logoGrad)" opacity="0.8"/>
+              <circle cx="20" cy="20" r="4" fill="white"/>
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                  <stop offset="0%" stop-color="#a78bfa"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-name">NovaCore</span>
+            <span class="logo-tagline">Intelligent Assistant</span>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Functions</div>
+        <button class="nav-item active" data-mode="qa" id="nav-qa">
+          <span class="nav-icon">🔍</span>
+          <span class="nav-label">Answer Questions</span>
+          <span class="nav-badge">Q&A</span>
+        </button>
+        <button class="nav-item" data-mode="summarize" id="nav-summarize">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">Summarize Text</span>
+          <span class="nav-badge">SUM</span>
+        </button>
+        <button class="nav-item" data-mode="creative" id="nav-creative">
+          <span class="nav-icon">✨</span>
+          <span class="nav-label">Creative Content</span>
+          <span class="nav-badge">ART</span>
+        </button>
+        <button class="nav-item" data-mode="advice" id="nav-advice">
+          <span class="nav-icon">💡</span>
+          <span class="nav-label">Get Advice</span>
+          <span class="nav-badge">ADV</span>
+        </button>
+        <button class="nav-item" data-mode="translate" id="nav-translate">
+          <span class="nav-icon">🌐</span>
+          <span class="nav-label">Translate</span>
+          <span class="nav-badge">TRL</span>
+        </button>
+
+        <div class="nav-section-label" style="margin-top: 24px;">History</div>
+        <div class="history-list" id="historyList">
+          <div class="history-empty">No conversations yet</div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-status" id="apiStatus">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">AI Ready</span>
+        </div>
+        <button class="settings-btn" id="settingsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Settings
+        </button>
+        <div class="sidebar-brand-footer">
+          NovaCore — Powered by Gemini AI
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="mode-indicator" id="modeIndicator">
+          <span class="mode-icon" id="modeIcon">🔍</span>
+          <div>
+            <div class="mode-title" id="modeTitle">Answer Questions</div>
+            <div class="mode-desc" id="modeDesc">Ask anything — get accurate, detailed answers</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="clear-btn" id="clearBtn" title="Clear conversation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14H6L5 6"/>
+              <path d="M10 11v6M14 11v6"/>
+            </svg>
+            Clear
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat Area -->
+      <div class="chat-area" id="chatArea">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-animation">
+            <div class="ai-avatar-large">
+              <div class="avatar-ring ring-1"></div>
+              <div class="avatar-ring ring-2"></div>
+              <div class="avatar-ring ring-3"></div>
+              <div class="avatar-core">
+                <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="30" cy="30" r="28" stroke="url(#welcomeGrad)" stroke-width="2"/>
+                  <path d="M18 30 L30 18 L42 30 L30 42 Z" fill="url(#welcomeGrad)" opacity="0.9"/>
+                  <circle cx="30" cy="30" r="6" fill="white"/>
+                  <defs>
+                    <linearGradient id="welcomeGrad" x1="0" y1="0" x2="60" y2="60">
+                      <stop offset="0%" stop-color="#a78bfa"/>
+                      <stop offset="100%" stop-color="#38bdf8"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <h1 class="welcome-title">Hello! I'm <span class="gradient-text">NovaCore</span></h1>
+          <p class="welcome-subtitle">Your intelligent AI assistant. Choose a mode from the sidebar or try one of these quick starters:</p>
+
+          <div class="quick-starters" id="quickStarters">
+            <button class="starter-card" data-prompt="What is the capital of France and what makes it famous?" data-mode="qa">
+              <span class="starter-icon">🗺️</span>
+              <span class="starter-text">What is the capital of France?</span>
+            </button>
+            <button class="starter-card" data-prompt="Write a short poem about the beauty of artificial intelligence and technology." data-mode="creative">
+              <span class="starter-icon">✍️</span>
+              <span class="starter-text">Write a poem about AI</span>
+            </button>
+            <button class="starter-card" data-prompt="What are the top 5 most effective study techniques backed by science?" data-mode="advice">
+              <span class="starter-icon">📚</span>
+              <span class="starter-text">Tips for studying effectively</span>
+            </button>
+            <button class="starter-card" data-prompt="Explain quantum computing in simple terms a high schooler could understand." data-mode="qa">
+              <span class="starter-icon">⚛️</span>
+              <span class="starter-text">Explain quantum computing</span>
+            </button>
+            <button class="starter-card" data-prompt="Write a short science fiction story about a robot that discovers emotions." data-mode="creative">
+              <span class="starter-icon">🤖</span>
+              <span class="starter-text">Sci-fi story about a robot</span>
+            </button>
+            <button class="starter-card" data-prompt="What are the best practices for improving mental health and wellbeing?" data-mode="advice">
+              <span class="starter-icon">🧠</span>
+              <span class="starter-text">Mental health advice</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div class="messages-container" id="messagesContainer" style="display:none;"></div>
+      </div>
+
+      <!-- Prompt Suggestions -->
+      <div class="prompt-suggestions" id="promptSuggestions">
+        <div class="suggestions-scroll" id="suggestionsScroll"></div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="mode-pills" id="modePills">
+          <button class="mode-pill active" data-mode="qa">🔍 Q&A</button>
+          <button class="mode-pill" data-mode="summarize">📋 Summarize</button>
+          <button class="mode-pill" data-mode="creative">✨ Creative</button>
+          <button class="mode-pill" data-mode="advice">💡 Advice</button>
+          <button class="mode-pill" data-mode="translate">🌐 Translate</button>
+        </div>
+
+        <!-- Translate Options -->
+        <div class="translate-options" id="translateOptions" style="display:none;">
+          <select id="translateFrom" class="lang-select">
+            <option value="auto">Auto-detect language</option>
+            <option value="English">English</option>
+            <option value="Spanish">Spanish</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Italian">Italian</option>
+            <option value="Portuguese">Portuguese</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Korean">Korean</option>
+            <option value="Arabic">Arabic</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Russian">Russian</option>
+          </select>
+          <span class="translate-arrow">→</span>
+          <select id="translateTo" class="lang-select">
+            <option value="English">English</option>
+            <option value="Spanish">Spanish</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Italian">Italian</option>
+            <option value="Portuguese">Portuguese</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Korean">Korean</option>
+            <option value="Arabic">Arabic</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Russian">Russian</option>
+          </select>
+        </div>
+
+        <div class="input-row">
+          <div class="textarea-wrapper">
+            <textarea
+              id="userInput"
+              placeholder="Ask me anything... (Shift+Enter for new line)"
+              rows="1"
+              maxlength="4000"
+            ></textarea>
+            <div class="char-counter" id="charCounter">0/4000</div>
+          </div>
+          <div class="input-actions">
+            <button class="voice-btn" id="voiceBtn" title="Voice input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </button>
+            <button class="send-btn" id="sendBtn" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="input-footer">
+          <span class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</span>
+          <span class="model-tag">Powered by Gemini AI</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal" role="dialog" aria-label="Settings">
+      <div class="modal-header">
+        <h2>⚙️ Settings</h2>
+        <button class="modal-close" id="settingsClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="modelSelect">AI Model</label>
+          <select id="modelSelect">
+            <optgroup label="Google Gemini">
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recommended)</option>
+              <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+              <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+              <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tempSlider">
+            Creativity Level: <span id="tempValue">0.7</span>
+          </label>
+          <input type="range" id="tempSlider" min="0" max="1" step="0.1" value="0.7" />
+          <div class="slider-labels">
+            <span>Precise</span>
+            <span>Balanced</span>
+            <span>Creative</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="themeSelect">Theme</label>
+          <select id="themeSelect">
+            <option value="dark">Dark Mode (Default)</option>
+            <option value="light">Light Mode</option>
+            <option value="purple">Purple Night</option>
+            <option value="ocean">Ocean Blue</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="soundToggle" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            Enable sound effects
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="animToggle" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            Enable animations
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="settingsCancel">Cancel</button>
+        <button class="btn-primary" id="saveSettings">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div class="modal-overlay" id="feedbackModal">
+    <div class="modal modal-sm" role="dialog" aria-label="Feedback">
+      <div class="modal-header">
+        <h2>📊 Your Feedback</h2>
+        <button class="modal-close" id="feedbackClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="feedback-question">Was this response helpful?</p>
+        <div class="feedback-rating" id="feedbackRating">
+          <button class="rating-btn" data-rating="5">😍 Excellent</button>
+          <button class="rating-btn" data-rating="4">😊 Good</button>
+          <button class="rating-btn" data-rating="3">😐 Okay</button>
+          <button class="rating-btn" data-rating="2">😕 Poor</button>
+          <button class="rating-btn" data-rating="1">😠 Bad</button>
+        </div>
+        <div class="form-group" style="margin-top:16px;">
+          <label for="feedbackText">Additional comments (optional)</label>
+          <textarea id="feedbackText" placeholder="What could be improved?" rows="3" style="width:100%;resize:vertical;"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="feedbackCancel">Skip</button>
+        <button class="btn-primary" id="submitFeedback">Submit Feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Stats Panel -->
+  <div class="stats-panel" id="statsPanel" style="display:none;">
+    <div class="stats-header">
+      <h3>📈 Feedback Analytics</h3>
+      <button id="statsClose">✕</button>
+    </div>
+    <div id="statsContent"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
